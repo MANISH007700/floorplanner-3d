@@ -4,6 +4,10 @@ from config import DEFAULT_FLOOR_PLAN
 
 
 def main():
+    """
+    Main entry point for the 3D House Generator application.
+    Allows the user to choose between single render or multiple attempts.
+    """
     generator = House3DGenerator()
     floor_plan = DEFAULT_FLOOR_PLAN
 
@@ -30,7 +34,7 @@ def main():
         if os.path.exists(floor_plan):
             result = generator.generate_from_floorplan(floor_plan)
         else:
-            print("⚠️ Floor plan not found, using text-to-image...")
+            print(f"⚠️ Floor plan not found at {floor_plan}, using text-to-image...")
             result = generator.generate_text_to_image()
 
         if result:
